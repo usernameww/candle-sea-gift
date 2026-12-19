@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="生日惊喜">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#111523">
+<title>生日惊喜</title>
+<style>
+*{box-sizing:border-box}body{background:radial-gradient(ellipse at 50% 30%,#372334,#161828 45%,#0b1121 92%);color:#fff1d6;min-height:100vh;min-height:100svh;margin:0;display:grid;place-items:center;text-align:center;font:16px/1.8 "PingFang SC",system-ui,sans-serif}
+section{width:min(86vw,360px);padding:30px 0 65px}h1{font:500 30px "Songti SC",serif;letter-spacing:.18em;margin:20px 0 16px;padding-left:.18em}p{margin:8px 0;color:#ebd0bc;min-height:28px}svg{width:168px;filter:drop-shadow(0 0 11px #ffac5c66)}.wick{transform-origin:80px 65px;animation:wind 1.8s ease-in-out infinite alternate}
+@keyframes wind{to{transform:rotate(-7deg) scale(.92,1.1)}}@media(prefers-reduced-motion:reduce){.wick{animation:none}}
+progress{appearance:none;-webkit-appearance:none;height:4px;width:180px;border:0;border-radius:6px;overflow:hidden;background:#453646}progress::-webkit-progress-bar{background:#493744}progress::-webkit-progress-value{background:#ffd086;border-radius:6px}
+button{font:inherit;color:#ffdfa6;background:#402b37;padding:6px 22px;border:1px solid #cc9968;border-radius:30px}button[hidden],progress[hidden]{display:none}
+@media(orientation:landscape) and (max-height:450px){
+ section{padding:6px 0 14px}svg{width:clamp(68px,32svh,130px)}h1{font-size:24px;margin:4px 0}p{font-size:14px;line-height:1.5;margin:4px 0}
+}
+</style></head><body><section>
+<svg viewBox="0 0 160 128" aria-hidden="true">
+<defs><radialGradient id="light"><stop stop-color="#ffbd5c" stop-opacity=".6"/><stop offset="1" stop-color="#ff8e35" stop-opacity="0"/></radialGradient></defs>
+<circle cx="80" cy="49" r="48" fill="url(#light)"/><g fill="#ffe2a3"><path d="M30 46q0 9 8 10-8 1-8 10-1-9-8-10 7-1 8-10M121 23q0 8 7 9-7 1-7 9-1-8-7-9 6-1 7-9"/><circle cx="136" cy="69" r="1.5"/><circle cx="48" cy="25" r="1.5"/><circle cx="115" cy="92" r="2"/></g>
+<path d="M80 75v-16" stroke="#cb874e" stroke-width="2"/>
+<g class="wick"><path fill="#ffad49" d="M80 64c-21-5 0-24 2-36 3 11 15 28-2 36"/><path fill="#fff5ae" d="M80 64c-9-5-1-13 0-19 4 9 9 15 0 19"/></g>
+<rect x="73" y="68" width="14" height="44" rx="3" fill="#ffecd2"/><path stroke="#e37950" stroke-width="5" d="M73 82l14-10m-14 23 14-10m-14 23 14-10"/>
+<path d="M32 121q17-17 28-8 15-13 29-3 17-7 23 3 5-2 17 8" stroke="#ffdaa7" stroke-width="2" fill="none"/>
+</svg>
+<h1>生日惊喜</h1>
+<p id="msg" role="status">正在准备礼物…</p><progress value="0" max="100"></progress><button hidden>重新打开</button>
+<noscript>请在 Safari 中允许 JavaScript 后重新打开。</noscript>
+</section><script>
+(async()=>{
+ const msg=document.getElementById('msg'),bar=document.querySelector('progress'),retry=document.querySelector('button');
+ function stop(s,again=false){msg.textContent=s;bar.hidden=true;retry.hidden=!again;retry.onclick=()=>location.reload()}
+ // 同一标签先打开了首页，再打开完整链接时，浏览器只会更改片段。
+ window.addEventListener('hashchange',()=>location.reload(),{once:true});
+ const part=location.hash.slice(1);
+ if(!/^[a-zA-Z0-9_-]{43}$/.test(part))return stop('请使用收到的完整生日链接，保留井号和后面的全部字符。');
+ if(!isSecureContext||!crypto.subtle)return stop('请在 Safari 打开完整的 HTTPS 链接。');
+ if(!window.DecompressionStream)return stop('请用较新版本的 Safari 打开。iPhone 需要 iOS 16.4 或更新版本。');
+ const key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(part.replaceAll('-','+').replaceAll('_','/')+'='),s=>s.charCodeAt(0)),'AES-GCM',false,['decrypt']);
+ const count=14,parts=new Array(count);
+ let cur=0,done=0;
+ const encoder=new TextEncoder();
+ // 先完成校验和解压。原文件的离线策略会在切换页面后禁止新请求。
+ async function read(){
+  while(cur<count){
+   const i=cur++,name='piece-'+i+'.bin';
+   const response=await fetch(name,{credentials:'omit',referrerPolicy:'no-referrer'});
+   if(!response.ok)throw Error('网络');
+   const data=new Uint8Array(await response.arrayBuffer());
+   const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.subarray(0,12),additionalData:encoder.encode('gift-v1/'+count+'/'+i)},key,data.subarray(12));
+   const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+   parts[i]=await new Response(stream).arrayBuffer();
+   bar.value=Math.round(++done/count*100);msg.textContent='正在拆礼物 · '+bar.value+'%';
+  }
+ }
+ try{await Promise.all([read(),read(),read()])}
+ catch(e){cur=count;return stop(e.name==='OperationError'?'链接与礼物不匹配，请核对完整链接。':'礼物没有加载完整，请检查网络后重试。',true)}
+ // 顶层页面保留原有的 HTTPS 来源。按 UTF-8 分块读取，不把整个文件转成一条长字符串。
+ const decoder=new TextDecoder('utf-8');
+ document.open();
+ for(let i=0;i<count;i++){
+  document.write(decoder.decode(parts[i],{stream:i+1<count}));parts[i]=null
+ }
+ document.close()
+})()
+</script></body></html>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, noarchive, nofollow">
+<meta name="theme-color" content="#0b252c">
+<title>保存生日惊喜</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;background:radial-gradient(ellipse at top,#23565a 0%,#0e353d 40%,#081c27 95%);color:#183c3b;display:grid;place-items:center;padding:calc(22px + env(safe-area-inset-top)) 18px calc(22px + env(safe-area-inset-bottom));font:16px/1.65 -apple-system,"PingFang SC",sans-serif}
+main{width:min(100%,404px);text-align:center;background:linear-gradient(135deg,#fffdf3,#fff4dd);box-shadow:0 25px 65px #0006,inset 0 0 0 1px #fff6db;outline:1px solid #bb873e73;outline-offset:-8px;border-radius:22px;padding:28px clamp(20px,6vw,34px) 24px}
+.art{display:block;width:158px;margin:auto}
+h1{margin:4px auto 2px;font:600 30px/1.5 "Songti SC",STSong,serif;letter-spacing:3px}
+.meta{font-size:14px;letter-spacing:.04em;color:#6d5744;margin:5px 0 24px}
+#msg{margin:12px 0;color:#2a5049;font-size:15px;overflow-wrap:anywhere}
+progress{display:block;-webkit-appearance:none;appearance:none;margin:8px auto;height:7px;width:100%;border:0;border-radius:10px;overflow:hidden;background:#e5d9c4}
+progress::-webkit-progress-bar{background:#e5d9c4}
+progress::-webkit-progress-value{background:linear-gradient(90deg,#24756a,#47887f);border-radius:8px}
+a,button{cursor:pointer;border:1px solid #265c54;background:none;border-radius:13px;color:#144941;display:flex;justify-content:center;align-items:center;font:500 16px/1.35 -apple-system,"PingFang SC",sans-serif;min-height:50px;gap:6px;padding:10px;text-decoration:none;-webkit-tap-highlight-color:transparent}
+#download,#retry{width:100%;color:#fffdec;background:#12544f;font-weight:600}
+a:active,button:active{opacity:.76}a:focus-visible,button:focus-visible{outline:3px solid #e8ab44;outline-offset:2px}
+.row{display:flex;gap:10px;margin-top:10px}.row>*{flex:1}
+footer{margin-top:20px;padding-top:16px;border-top:1px solid #b897634d;line-height:1.65;font-size:14px;color:#6a5343}
+#feedback{font-size:14px;line-height:1.55;color:#246259;margin:12px 0 0}
+[hidden]{display:none!important}#feedback:empty{display:none}
+@media(max-height:520px){.art{width:104px}main{padding:18px 26px}h1{font-size:23px}.meta{margin:0 0 10px}footer{margin-top:12px;padding-top:9px}}
+</style>
+</head>
+<body>
+<main data-state="loading">
+<svg class="art" viewBox="0 0 184 120" fill="none" aria-hidden="true">
+<defs>
+<linearGradient id="glaze" x2="0" y2="1"><stop stop-color="#f7deb2"/><stop offset="1" stop-color="#e5a264"/></linearGradient>
+<linearGradient id="spark" x2="0" y2="1"><stop stop-color="#ffc95c"/><stop offset="1" stop-color="#ee6640"/></linearGradient>
+</defs>
+<g fill="#d0a154"><path d="M34 28q0 9 8 10-8 0-8 10 0-10-8-10 8-1 8-10M137 12q0 8 7 9-7 0-7 9 0-9-7-9 7-1 7-9"/><circle cx="153" cy="48" r="2.3"/><circle cx="13" cy="74" r="1.8"/><circle cx="52" cy="14" r="2"/></g>
+<ellipse cx="92" cy="105" rx="70" ry="8" fill="#c2a580" opacity=".22"/>
+<ellipse cx="92" cy="100" rx="69" ry="8" fill="#23645f"/><ellipse cx="92" cy="98" rx="68" ry="7" fill="#b3d0bc" stroke="#20574e" stroke-width="1.5"/>
+<path d="M40 63q1-12 52-12t52 12v31c0 12-104 12-104 0z" fill="url(#glaze)" stroke="#854a34" stroke-width="1.8"/>
+<path d="M41 80q51 11 102 0v7q-51 11-102 0z" fill="#fff2ce"/>
+<path d="M39 64c0-17 106-17 106 0v9q-6 7-11-1-7-7-10 3-4 11-11 0-6-7-13 1-8 11-14-1-6-8-12 1-8 6-11-2-4-10-11-2-7 7-13-2z" fill="#fff8e7" stroke="#9c5d3d" stroke-width="1.6"/>
+<g fill="#cc4933" stroke="#963220" stroke-width="1.25"><path d="M50 56q2-22 14-12t-3 16zM72 56q2-19 12-10t-3 14zM120 55q0-25 14-9t-8 13zM102 57q0-19 11-12t-1 15z"/></g>
+<path d="M92 41V26" stroke="#91542d" stroke-width="2"/><rect x="87" y="33" width="10" height="27" rx="2" fill="#fff3d9" stroke="#996442" stroke-width="1.2"/>
+<path d="M87 42l10-7m-10 16 10-7m-10 16 10-7" stroke="#d55134" stroke-width="3"/>
+<path d="M92 29C78 25 93 13 93 4c4 8 11 20-1 25" fill="url(#spark)"/><path d="M92 28c-6 0 0-7 1-11 2 6 4 9-1 11" fill="#fff1ac"/>
+</svg>
+<h1>生日惊喜</h1>
+<p class="meta">Surprise.html　·　85.2 MB</p>
+<p id="msg" role="status">正在准备文件…</p>
+<progress max="100" value="0" aria-label="文件准备进度"></progress>
+<div id="actions" hidden>
+<a id="download" download="Surprise.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载 Surprise.html</a>
+<div class="row"><button id="share" type="button" hidden>系统分享</button><button id="play" type="button">直接打开</button></div>
+<p id="feedback" role="status"></p>
+</div>
+<button type="button" id="retry" hidden>继续加载</button>
+<footer id="tip">正在本机解密，请保持页面打开。<br>若在应用内无法下载，请用系统浏览器打开完整链接。</footer>
+<noscript>请在启用 JavaScript 的浏览器中打开。</noscript>
+</main>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const box=document.querySelector('main'),bar=document.querySelector('progress'),tip=$('tip'),msg=$('msg');
+const design=[[0,"fruit-0.bin",4514754,1],[1,"../piece-1.bin",4753664,0],[2,"../piece-2.bin",4756641,0],[3,"../piece-3.bin",4755495,0],[4,"../piece-4.bin",4757619,0],[5,"../piece-5.bin",4764311,0],[6,"../piece-6.bin",4762609,0],[7,"fruit-7.bin",4821314,1],[8,"../piece-8.bin",4185396,0],[9,"../piece-9.bin",4746242,0],[10,"../piece-10.bin",4746839,0],[11,"../piece-11.bin",4748071,0],[12,"../piece-12.bin",4748227,0],[13,"../piece-13.bin",2526245,0]], n=design.length, parts=Array(n),sizes=Array(n).fill(0);
+const total=design.reduce((s,row)=>s+row[2],0),binary=b=>Uint8Array.from(atob(b),ch=>ch.charCodeAt(0));
+const secret=location.hash.slice(1);
+window.addEventListener('hashchange',()=>location.reload(),{once:true});
+function fail(text,allow=false){
+ box.dataset.state='error';msg.textContent=text;bar.hidden=true;$('retry').hidden=!allow;
+ tip.textContent='请用 Safari 或 Chrome 打开，保留链接中井号后面的全部字符。'
+}
+function update(){
+ const got=sizes.reduce((s,k)=>s+k,0),q=Math.min(99,Math.floor(got/total*100));
+ if(bar.value!==q||got===0){bar.value=q;msg.textContent='正在准备文件 · '+q+'%'}
+}
+async function read(item,keys,signal){
+ const [i,url,len,variant]=item;
+ const r=await fetch(url,{signal,credentials:'omit',referrerPolicy:'no-referrer'});
+ if(!r.ok)throw Error();
+ const bytes=new Uint8Array(len),reader=r.body.getReader();
+ let at=0;
+ for(;;){
+  const {value,done}=await reader.read();
+  if(done)break;
+  bytes.set(value,at);at+=value.length;sizes[i]=at;update()
+ }
+ if(at!==len)throw Error();
+ const aad=(variant?'fruit-v1/':'gift-v1/')+n+'/'+i;
+ const clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.subarray(0,12),additionalData:new TextEncoder().encode(aad)},keys[variant],bytes.subarray(12));
+ const raw=new Blob([clear]).stream().pipeThrough(new DecompressionStream('gzip'));
+ parts[i]=await new Response(raw).blob()
+}
+function ready(){
+ const html=new Blob(parts,{type:'application/octet-stream'});
+ if(html.size!==85232186)throw Error();
+ const a=$('download');
+ a.href=URL.createObjectURL(html);
+ a.onclick=()=>{$('feedback').textContent='请在浏览器的下载列表查看。如果没有开始下载，请将完整链接复制到 Safari 或 Chrome。'};
+ const file=new File([html],'Surprise.html',{type:'text/html'});
+ if(navigator.canShare?.({files:[file]})){
+  $('share').hidden=false;
+  $('share').onclick=async()=>{
+   try{await navigator.share({files:[file]})}
+   catch(e){if(e.name!=='AbortError')$('feedback').textContent='系统无法分享此文件，请点“下载 Surprise.html”。'}
+  }
+ }
+ $('play').onclick=async()=>{
+  const decode=new TextDecoder();
+  URL.revokeObjectURL(a.href);
+  document.open();
+  for(let i=0;i<n;i++)document.write(decode.decode(await parts[i].arrayBuffer(),{stream:i+1<n}));
+  document.close()
+ };
+ msg.textContent='文件已准备好';bar.hidden=true;$('actions').hidden=false;box.dataset.state='ready';
+ tip.textContent='iPhone 用户可在 Safari 下载列表中找到文件。若要吹蜡烛，点“直接打开”后按提示允许麦克风。'
+}
+async function load(){
+ if(!/^[a-zA-Z0-9_-]{86}$/.test(secret))return fail('请使用收到的完整链接。');
+ if(!isSecureContext||!crypto.subtle||!window.DecompressionStream)return fail('请使用支持网页解密的新版浏览器。');
+ box.dataset.state='loading';$('retry').hidden=true;bar.hidden=false;
+ for(let i=0;i<n;i++)if(!parts[i])sizes[i]=0;
+ update();
+ const ac=new AbortController();
+ try{
+  const keys=await Promise.all([0,43].map(i=>crypto.subtle.importKey('raw',binary(secret.slice(i,i+43).replaceAll('-','+').replaceAll('_','/')+'='),'AES-GCM',false,['decrypt'])));
+  // 先用更新的首段确认分享链接，随后并发获取其余内容。重试保留已核验的分片。
+  if(!parts[0])await read(design[0],keys,ac.signal);
+  if(!parts[1])await read(design[1],keys,ac.signal);
+  let next=2;
+  async function worker(){
+   while(next<n&&!ac.signal.aborted){
+    const i=next++;
+    if(!parts[i])await read(design[i],keys,ac.signal)
+   }
+  }
+  await Promise.all([worker(),worker(),worker()]);ready()
+ }catch(e){
+  ac.abort();
+  if(e.name==='OperationError')fail('请核对收到的完整链接。');
+  else fail('网络连接中断，请继续加载。',true)
+ }
+}
+$('retry').onclick=load;load()
+})();
+</script>
+</body></html>
